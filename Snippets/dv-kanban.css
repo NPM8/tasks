@@ -1,0 +1,4 @@
+.dv-kanban .kanban-board { display: flex; gap: 1rem; }
+.dv-kanban .kanban-column { flex: 1; background: #111; border: 1px solid #333; padding: .5rem; }
+.dv-kanban .kanban-card { background: #1a1a1a; border: 1px solid #444; padding: .5rem; margin-bottom: .5rem; }
+

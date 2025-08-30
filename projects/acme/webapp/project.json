@@ -1,0 +1,23 @@
+{
+  "repo_path": "~/projects/acme/webapp",
+  "default_branch": "main",
+  "extra_commands": {
+    "lint": "make lint",
+    "test": "make test"
+  },
+  "prompts": {
+    "deploy": "prompts/deploy.md",
+    "refactor": "prompts/refactor.md",
+    "smoke": "prompts/smoke-tests.md",
+    "builder": "prompts/builder.md"
+  },
+  "prompt_integration": {
+    "mode": "stdin",
+    "arg_flag": "--prompt"
+  },
+  "agents": {
+    "codex":  { "mode": "stdin", "arg_flag": null },
+    "crush":  { "mode": "stdin", "arg_flag": "--prompt" },
+    "claude": { "mode": "arg",   "arg_flag": "--input-file" }
+  }
+}

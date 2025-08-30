@@ -1,0 +1,36 @@
+[
+  "project"
+]
+[project]
+name = "agent-orch"
+version = "0.1.0"
+description = "Markdown-driven Task Orchestrator for codex/crush/claude CLIs"
+requires-python = ">=3.9"
+dependencies = [
+  "PyYAML>=6.0",
+]
+readme = "README.md"
+authors = [
+  {name = "Agent Orchestrator"}
+]
+license = {text = "Proprietary"}
+
+[project.scripts]
+agent-orch = "agent_orch.cli:main"
+agent-orch-once = "agent_orch.cli:run_once"
+agent-orch-cd = "agent_orch.cli:print_cd"
+agent-orch-open = "agent_orch.cli:tmux_open"
+agent-orch-init = "agent_orch.cli:init_project"
+
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
