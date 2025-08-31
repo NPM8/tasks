@@ -1,5 +1,6 @@
 ```dataviewjs
-const pages = dv.pages("projects").where(p => String(p.file.folder).includes("/tasks/") );
+// Select all notes under the "projects" folder
+const pages = dv.pages('"projects"').where(p => String(p.file.folder).includes("/tasks/") );
 const lanes = ["backlog","todo","doing","review","done"]; 
 const byStatus = Object.fromEntries(lanes.map(l => [l, []]));
 for (const p of pages) {
@@ -9,4 +10,3 @@ for (const p of pages) {
 
 dv.table(["Status", "Tasks"], lanes.map(l => [l, dv.markdownTable(["Task", "agent_cmd"], (byStatus[l]||[]).map(p => [p.file.link, p.agent_cmd || "-"] ))]));
 ```
-

@@ -1,6 +1,3 @@
-[
-  "project"
-]
 [project]
 name = "agent-orch"
 version = "0.1.0"

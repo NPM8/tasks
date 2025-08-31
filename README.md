@@ -19,6 +19,16 @@ Install
   - Installs the package in editable mode, adds shell helpers, creates log dirs
 - Optional: eval "$(agent-orch-cd)" to get a temporary `tasks` alias for this shell
 
+Nix Flake Install
+- Build and run (no install): `nix run . -- --help`
+- User-wide install: `nix profile install .` (adds `agent-orch` to your PATH)
+- NixOS system package (example): add to your configuration.nix
+  - `environment.systemPackages = [ (builtins.getFlake ".").packages.${pkgs.system}.default ];`
+  - Then `sudo nixos-rebuild switch`
+Notes
+- Requires flakes enabled and network access to fetch `nixpkgs`.
+- The flake packages the Python app via hatchling with PyYAML; CLI entrypoints are provided by `pyproject.toml`.
+
 CLI Commands
 - `agent-orch`: Start the orchestrator loop
   - Flags: `--once`, `--workers N`, `--session-name`, `--vault-root`, `--projects-root`, `--poll-seconds`, `--log-level`, `--namespace`, `--project`
