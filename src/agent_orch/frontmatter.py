@@ -46,6 +46,7 @@ def read_task(path: str) -> TaskDoc:
 
 def write_task(path: str, meta: Dict[str, Any], body: str) -> None:
     fm = yaml.safe_dump(meta, sort_keys=False).strip()
-    content = f"---\n{fm}\n---\n{body if body.endswith('\n') else body + '\n'}"
+    # Avoid backslashes inside f-string expression by computing body text first
+    body_text = body if body.endswith("\n") else body + "\n"
+    content = f"---\n{fm}\n---\n{body_text}"
     Path(path).write_text(content, encoding="utf-8")
-
